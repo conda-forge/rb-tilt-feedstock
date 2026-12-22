@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  name: tilt
+  version: "2.10.0"
+  ruby_min: "3.3"
+
+package:
+  name: rb-tilt
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: b8c832e193e7e1c70a05d1c7154702499982d383c510c89d53127be468bba4f7
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/tilt.rb
+        - share/rubygems/bin/tilt
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r tilt -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r tilt -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://github.com/jeremyevans/tilt
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/COPYING
+  summary: Generic interface to multiple Ruby template engines
+  documentation: https://github.com/jeremyevans/tilt
+  repository: https://github.com/jeremyevans/tilt
+
+extra:
+  recipe-maintainers:
+    - jdmarques
