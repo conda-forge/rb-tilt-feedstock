@@ -54,3 +54,4 @@ about:
 extra:
   recipe-maintainers:
     - jdmarques
+    - conda-forge/ruby
